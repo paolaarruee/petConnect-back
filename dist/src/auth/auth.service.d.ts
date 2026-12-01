@@ -16,6 +16,7 @@ export declare class AuthService {
         };
     }>;
     getProfile(organizationId: string): Promise<{
+        id: string;
         name: string;
         type: string;
         email: string;
@@ -24,7 +25,6 @@ export declare class AuthService {
         city: string;
         state: string;
         description: string | null;
-        id: string;
         createdAt: Date;
     }>;
 }

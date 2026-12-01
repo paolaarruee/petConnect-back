@@ -19,6 +19,7 @@ export declare class AuthController {
             email: string;
         };
     }): Promise<{
+        id: string;
         name: string;
         type: string;
         email: string;
@@ -27,7 +28,6 @@ export declare class AuthController {
         city: string;
         state: string;
         description: string | null;
-        id: string;
         createdAt: Date;
     }>;
 }

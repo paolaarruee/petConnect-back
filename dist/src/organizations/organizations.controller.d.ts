@@ -6,6 +6,7 @@ export declare class OrganizationsController {
     register(data: RegisterOrganizationDto): Promise<{
         message: string;
         organization: {
+            id: string;
             name: string;
             type: string;
             email: string;
@@ -14,7 +15,6 @@ export declare class OrganizationsController {
             city: string;
             state: string;
             description: string | null;
-            id: string;
             createdAt: Date;
         };
     }>;
