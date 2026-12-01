@@ -1,0 +1,80 @@
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Organization {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String   @db.VarChar(150)
+  type         String   @db.VarChar(30)
+  email        String   @unique @db.VarChar(150)
+  passwordHash String   @map("password_hash") @db.VarChar(255)
+  phone        String   @db.VarChar(20)
+  whatsapp     String   @db.VarChar(20)
+  city         String   @db.VarChar(100)
+  state        String   @db.Char(2)
+  description  String?  @db.Text
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  animals    Animal[]
+  campaigns  Campaign[]
+
+  @@map("organizations")
+}
+
+model Animal {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @map("organization_id") @db.Uuid
+  name           String   @db.VarChar(100)
+  species        String   @db.VarChar(30)
+  breed          String?  @db.VarChar(100)
+  sex            String   @db.VarChar(20)
+  size           String   @db.VarChar(20)
+  age            String?  @db.VarChar(50)
+  description    String   @db.Text
+  imageUrl       String?  @map("image_url") @db.Text
+  status         String   @db.VarChar(30)
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@map("animals")
+}
+
+model Campaign {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @map("organization_id") @db.Uuid
+  title          String   @db.VarChar(150)
+  description    String   @db.Text
+  goalAmount     Decimal  @map("goal_amount") @db.Decimal(10, 2)
+  pixKey         String   @map("pix_key") @db.VarChar(150)
+  status         String   @db.VarChar(20)
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  donations    Donation[]
+
+  @@index([organizationId])
+  @@map("campaigns")
+}
+
+model Donation {
+  id           String   @id @default(uuid()) @db.Uuid
+  campaignId   String   @map("campaign_id") @db.Uuid
+  donorName    String?  @map("donor_name") @db.VarChar(150)
+  amount       Decimal  @db.Decimal(10, 2)
+  donationDate DateTime @map("donation_date") @db.Date
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@index([campaignId])
+  @@map("donations")
+}
